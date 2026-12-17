@@ -26,7 +26,7 @@ run = client.actor("rel8ble/koelnmesse-exhibitors-scraper").call(run_input={
     "keywords": ["honey"],              # the directory's own full-text search
     "maxResultsPerFair": 0,             # 0 = the whole list
 })
-for e in client.dataset(run["defaultDatasetId"]).iterate_items():
+for e in client.dataset(run.default_dataset_id).iterate_items():
     print(e["hallStand"], "|", e["companyName"], "|", e["country"], "|", e.get("website"))
 ```
 

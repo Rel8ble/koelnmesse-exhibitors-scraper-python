@@ -29,7 +29,7 @@ def fetch(fairs, countries, keywords, halls, website_only, limit):
     if halls:
         run_input["halls"] = halls
     run = client.actor(ACTOR).call(run_input=run_input)
-    return list(client.dataset(run["defaultDatasetId"]).iterate_items())
+    return list(client.dataset(run.default_dataset_id).iterate_items())
 
 
 def main():
